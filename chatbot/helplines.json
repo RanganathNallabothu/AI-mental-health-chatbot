@@ -1,0 +1,35 @@
+{
+  "emergency_numbers": {
+    "US / Canada": "911",
+    "EU / India": "112",
+    "UK": "999",
+    "Australia": "000",
+    "Japan": "119"
+  },
+  "helplines": [
+    {
+      "region": "US & Canada",
+      "name": "988 Suicide & Crisis Lifeline",
+      "contact": "call or text 988",
+      "url": "https://988lifeline.org"
+    },
+    {
+      "region": "UK & Ireland",
+      "name": "Samaritans",
+      "contact": "call 116 123 (free, 24/7)",
+      "url": "https://www.samaritans.org"
+    },
+    {
+      "region": "India",
+      "name": "Tele-MANAS",
+      "contact": "call 14416",
+      "url": ""
+    },
+    {
+      "region": "Worldwide",
+      "name": "Find a Helpline directory",
+      "contact": "free, confidential helplines listed by country",
+      "url": "https://findahelpline.com"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+# Render Blueprint — AI Mental Health Chatbot (Streamlit)
+# Render detects this file when you connect the repo and pre-fills all settings.
+# Docs: https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    runtime: python
+    name: mental-health-chatbot
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    # Streamlit must listen on the port Render injects via $PORT
+    startCommand: streamlit run app.py --server.port $PORT --server.address 0.0.0.0
+    healthCheckPath: /
+    envVars:
+      # Pin the Python version Render builds with
+      - key: PYTHON_VERSION
+        value: 3.11.9
+      # Secrets: sync: false -> Render prompts you in the dashboard at
+      # blueprint creation; values are never stored in this file or git.
+      - key: OPENAI_API_KEY
+        sync: false
+      # Leave unset if using OpenAI's default endpoint; otherwise set to
+      # your provider's OpenAI-compatible base URL (see .env.example).
+      - key: OPENAI_BASE_URL
+        sync: false
+      - key: MODEL_NAME
+        value: gpt-4o-mini
+      - key: TEMPERATURE
+        value: "0.7"
+      - key: KEEP_RECENT_MESSAGES
+        value: "12"
+      - key: SUMMARIZE_AFTER
+        value: "16"
+      - key: LOG_DIR
+        value: data/logs
